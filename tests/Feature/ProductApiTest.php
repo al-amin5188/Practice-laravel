@@ -11,7 +11,7 @@ class ProductApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Test]
+    #[Test] 
     public function it_can_create_a_product_through_api(){
         $response = $this->postJson('/api/products', [
             'name' => 'iPhone 15',

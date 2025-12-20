@@ -33,4 +33,4 @@ class ProductService
     public function deleteProduct($id){
         return $this->productRepo->delete($id);
     }
-}
+}   
