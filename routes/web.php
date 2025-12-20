@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ProductApiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AutheController;
 
@@ -28,11 +27,6 @@ Route::get('/home',[PageController::class, 'home']);
 Route::get('/about',[PageController::class, 'about']);
 Route::resource('products', ProductController::class);
 
-
-Route::resource('product', ProductApiController::class);
-
-
-
 //Authentication
 
 Route::get('/register', [AuthController::class, 'showRegisterForm']);
@@ -53,3 +47,13 @@ Route::get('/auth/register', [AutheController::class, 'showRegisterForm']);
 Route::post('/auth/register', [AutheController::class, 'register']);
 Route::get('/auth/dashboard', [AutheController::class, 'dashboard'])->middleware('auth');
 Route::post('/auth/logout', [AutheController::class, 'logout']);
+
+//Practice Routing 
+
+Route::get('/basic', function(){
+    return 'Basic Route';
+});
+
+Route::get('/rwv', function(){
+    return view('test.rwv-file');
+});
