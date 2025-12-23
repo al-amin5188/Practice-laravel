@@ -1,0 +1,384 @@
+{
+	"API Success Response": {
+		"prefix": "api-success",
+		"body": [
+			"return response()->json([",
+			"    'success' => true,",
+			"    'message' => '${1:Operation successful}',",
+			"    'data'    => ${2:\\$data}",
+			"], ${3:200});"
+		]
+	},
+	"API Error Response": {
+		"prefix": "api-error",
+		"body": [
+			"return response()->json([",
+			"    'success' => false,",
+			"    'message' => '${1:Something went wrong}',",
+			"    'errors'  => ${2:\\$errors}",
+			"], ${3:422});"
+		]
+	},
+	"Form Request Rules": {
+		"prefix": "request-rules",
+		"body": [
+			"public function authorize(): bool",
+			"{",
+			"    return true;",
+			"}",
+			"",
+			"public function rules(): array",
+			"{",
+			"    return [",
+			"        '${1:name}' => 'required|string|max:255',",
+			"        '${2:email}' => 'required|email|unique:${3:users},email',",
+			"        '${4:password}' => 'required|min:8|confirmed',",
+			"    ];",
+			"}"
+		]
+	},
+	"API Resource Map": {
+		"prefix": "resource-map",
+		"body": [
+			"return [",
+			"    'id'         => \\$this->id,",
+			"    '${1:name}'       => \\$this->${1:name},",
+			"    '${2:email}'      => \\$this->${2:email},",
+			"    'created_at' => \\$this->created_at->format('Y-m-d H:i:s'),",
+			"];"
+		]
+	},
+	"Swagger Info Block": {
+		"prefix": "swagger-info",
+		"body": [
+			"/**",
+			" * @OA\\Info(",
+			" * title=\"${1:User Management API}\",",
+			" * version=\"${2:v1.0.0}\",",
+			" * description=\"${3:This is a professional API documentation}\"",
+			" * )",
+			" * ",
+			" * @OA\\Server(",
+			" * url=\"${4:http://localhost:8000}\",",
+			" * description=\"${5:Primary API Server}\"",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Info and Server block"
+	},
+	"Swagger Security Scheme": {
+		"prefix": "swagger-auth",
+		"body": [
+			" * @OA\\SecurityScheme(",
+			" * securityScheme=\"bearerAuth\",",
+			" * type=\"http\",",
+			" * scheme=\"bearer\",",
+			" * bearerFormat=\"JWT\"",
+			" * )"
+		]
+	},
+	"Swagger User Schema": {
+		"prefix": "swagger-schema",
+		"body": [
+			"/**",
+			" * @OA\\Schema(",
+			" * schema=\"UserSchema\",",
+			" * title=\"User Model\",",
+			" * required={\"name\", \"email\"},",
+			" * @OA\\Property(property=\"id\", type=\"integer\", example=1),",
+			" * @OA\\Property(property=\"name\", type=\"string\", example=\"John Doe\"),",
+			" * @OA\\Property(property=\"email\", type=\"string\", format=\"email\", example=\"john@example.com\"),",
+			" * @OA\\Property(property=\"created_at\", type=\"string\", format=\"date-time\")",
+			" * )",
+			" */"
+		]
+	},
+	"Swagger Pagination Wrapper": {
+		"prefix": "swagger-pagination",
+		"body": [
+			" * @OA\\Schema(",
+			" * schema=\"Pagination\",",
+			" * @OA\\Property(property=\"current_page\", type=\"integer\", example=1),",
+			" * @OA\\Property(property=\"last_page\", type=\"integer\", example=10),",
+			" * @OA\\Property(property=\"per_page\", type=\"integer\", example=15),",
+			" * @OA\\Property(property=\"total\", type=\"integer\", example=150)",
+			" * )"
+		]
+	},
+	"Swagger Error Schema": {
+		"prefix": "swagger-error",
+		"body": [
+			"/**",
+			" * @OA\\Schema(",
+			" * schema=\"ErrorResponse\",",
+			" * @OA\\Property(property=\"message\", type=\"string\", example=\"Something went wrong\"),",
+			" * @OA\\Property(property=\"errors\", type=\"object\")",
+			" * )",
+			" */"
+		]
+	},
+	"Swagger Get Users": {
+		"prefix": "swagger-get",
+		"body": [
+			"/**",
+			" * @OA\\Get(",
+			" * path=\"/${1:api/users}\",",
+			" * summary=\"${2:Get all users list}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\Response(response=200, description=\"Successful operation\"),",
+			" * @OA\\Response(response=500, description=\"Internal Server Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Get Request"
+	},
+	"Swagger Post User": {
+		"prefix": "swagger-post",
+		"body": [
+			"/**",
+			" * @OA\\Post(",
+			" * path=\"/${1:api/users}\",",
+			" * summary=\"${2:Create a new user}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\RequestBody(",
+			" * required=true,",
+			" * @OA\\JsonContent(",
+			" * required={\"name\", \"email\", \"password\", \"password_confirmation\"},",
+			" * @OA\\Property(property=\"name\", type=\"string\", example=\"${4:John Doe}\"),",
+			" * @OA\\Property(property=\"email\", type=\"string\", format=\"email\", example=\"${5:john@example.com}\"),",
+			" * @OA\\Property(property=\"password\", type=\"string\", format=\"password\", example=\"${6:secret123}\"),",
+			" * @OA\\Property(property=\"password_confirmation\", type=\"string\", format=\"password\", example=\"${7:secret123}\")",
+			" * )",
+			" * ),",
+			" * @OA\\Response(response=201, description=\"User created successfully\"),",
+			" * @OA\\Response(response=422, description=\"Validation Error\"),",
+			" * @OA\\Response(response=500, description=\"Internal Server Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Post Request for User Creation"
+	},
+	"Swagger Post User (Schema)": {
+		"prefix": "swagger-post-schema",
+		"body": [
+			"/**",
+			" * @OA\\Post(",
+			" * path=\"/${1:api/users}\",",
+			" * summary=\"${2:Create a new user}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\RequestBody(",
+			" * required=true,",
+			" * @OA\\JsonContent(ref=\"#/components/schemas/UserSchema\")",
+			" * ),",
+			" * @OA\\Response(response=201, description=\"Created Successfully\", @OA\\JsonContent(ref=\"#/components/schemas/UserSchema\")),",
+			" * @OA\\Response(response=422, description=\"Validation Error\"),",
+			" * @OA\\Response(response=500, description=\"Internal Server Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Post request using UserSchema"
+	},
+	"Swagger Get Single User": {
+		"prefix": "swagger-show",
+		"body": [
+			"/**",
+			" * @OA\\Get(",
+			" * path=\"/${1:api/users}/{id}\",",
+			" * summary=\"${2:Get a single user details}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\Parameter(",
+			" * name=\"id\",",
+			" * in=\"path\",",
+			" * required=true,",
+			" * description=\"ID of the user\",",
+			" * @OA\\Schema(type=\"integer\")",
+			" * ),",
+			" * @OA\\Response(response=200, description=\"User found\"),",
+			" * @OA\\Response(response=404, description=\"User not found\"),",
+			" * @OA\\Response(response=500, description=\"Internal Server Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Get Request for Single User by ID"
+	},
+	"Swagger Update User": {
+		"prefix": "swagger-put",
+		"body": [
+			"/**",
+			" * @OA\\Put(",
+			" * path=\"/${1:api/users}/{id}\",",
+			" * summary=\"${2:Update an existing user}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\Parameter(",
+			" * name=\"id\",",
+			" * in=\"path\",",
+			" * required=true,",
+			" * @OA\\Schema(type=\"integer\")",
+			" * ),",
+			" * @OA\\RequestBody(",
+			" * required=true,",
+			" * @OA\\JsonContent(",
+			" * @OA\\Property(property=\"name\", type=\"string\", example=\"${4:Jane Doe}\"),",
+			" * @OA\\Property(property=\"email\", type=\"string\", format=\"email\", example=\"${5:jane@example.com}\")",
+			" * )",
+			" * ),",
+			" * @OA\\Response(response=200, description=\"User updated successfully\"),",
+			" * @OA\\Response(response=404, description=\"User not found\"),",
+			" * @OA\\Response(response=422, description=\"Validation Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Put Request for Updating User"
+	},
+	"Swagger Update User (Schema)": {
+		"prefix": "swagger-put-schema",
+		"body": [
+			"/**",
+			" * @OA\\Put(",
+			" * path=\"/${1:api/users}/{id}\",",
+			" * summary=\"${2:Update an existing user}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\Parameter(",
+			" * name=\"id\",",
+			" * in=\"path\",",
+			" * required=true,",
+			" * @OA\\Schema(type=\"integer\")",
+			" * ),",
+			" * @OA\\RequestBody(",
+			" * required=true,",
+			" * @OA\\JsonContent(ref=\"#/components/schemas/UserSchema\")",
+			" * ),",
+			" * @OA\\Response(response=200, description=\"Updated Successfully\", @OA\\JsonContent(ref=\"#/components/schemas/UserSchema\")),",
+			" * @OA\\Response(response=404, description=\"Not Found\"),",
+			" * @OA\\Response(response=422, description=\"Validation Error\")",
+			" * )",
+			" */"
+		],
+		"description": "Put request using UserSchema"
+	},
+	"Swagger Delete User": {
+		"prefix": "swagger-delete",
+		"body": [
+			"/**",
+			" * @OA\\Delete(",
+			" * path=\"/${1:api/users}/{id}\",",
+			" * summary=\"${2:Delete a user}\",",
+			" * tags={\"${3:Users}\"},",
+			" * @OA\\Parameter(",
+			" * name=\"id\",",
+			" * in=\"path\",",
+			" * required=true,",
+			" * @OA\\Schema(type=\"integer\")",
+			" * ),",
+			" * @OA\\Response(response=200, description=\"User deleted successfully\"),",
+			" * @OA\\Response(response=404, description=\"User not found\")",
+			" * )",
+			" */"
+		],
+		"description": "Generate Swagger Delete Request"
+	},
+	"Swagger Success Response": {
+		"prefix": "swagger-success",
+		"body": [
+			"/**",
+			" * @OA\\Schema(",
+			" * schema=\"SuccessResponse\",",
+			" * @OA\\Property(property=\"status\", type=\"string\", example=\"success\"),",
+			" * @OA\\Property(property=\"data\", type=\"object\"),",
+			" * @OA\\Property(property=\"message\", type=\"string\", example=\"Operation successful\")",
+			" * )",
+			" */"
+		]
+	},
+	"Swagger File Upload": {
+		"prefix": "swagger-upload",
+		"body": [
+			"/**",
+			" * @OA\\Post(",
+			" * path=\"/${1:api/users/upload}\",",
+			" * summary=\"Upload user document\",",
+			" * tags={\"${2:Users}\"},",
+			" * @OA\\RequestBody(",
+			" * required=true,",
+			" * @OA\\MediaType(",
+			" * mediaType=\"multipart/form-data\",",
+			" * @OA\\Schema(",
+			" * @OA\\Property(property=\"file\", type=\"string\", format=\"binary\")",
+			" * )",
+			" * )",
+			" * ),",
+			" * @OA\\Response(response=200, description=\"File uploaded successfully\")",
+			" * )",
+			" */"
+		]
+	},
+	"Laravel API Test Base": {
+		"prefix": "test-base",
+		"body": [
+			"<?php",
+			"",
+			"namespace Tests\\Feature;",
+			"",
+			"use Illuminate\\Foundation\\Testing\\RefreshDatabase;",
+			"use Tests\\TestCase;",
+			"use PHPUnit\\Framework\\Attributes\\Test;",
+			"",
+			"class ${1:Model}ApiTest extends TestCase",
+			"{",
+			"    use RefreshDatabase;",
+			"",
+			"    #[Test]",
+			"    public function it_can_${2:perform_action}()",
+			"    {",
+			"        \\$response = \\$this->${3:postJson}('${4:/api/endpoint}', [",
+			"            ${5:'name' => 'Sample',}",
+			"        ]);",
+			"",
+			"        \\$response->assertStatus(${6:201});",
+			"    }",
+			"}"
+		],
+		"description": "Full Feature Test Class Template"
+	},
+	"Test Product Create": {
+		"prefix": "test-product-create",
+		"body": [
+			"#[Test]",
+			"public function it_can_create_a_product_through_api()",
+			"{",
+			"    \\$response = \\$this->postJson('/api/products', [",
+			"        'name' => '${1:iPhone 15}',",
+			"        'description' => '${2:Latest Apple Phone}',",
+			"        'price' => ${3:999.99}",
+			"    ]);",
+			"",
+			"    \\$response->assertStatus(201)",
+			"             ->assertJsonPath('data.name', '${1:iPhone 15}');",
+			"",
+			"    \\$this->assertDatabaseHas('products', ['name' => '${1:iPhone 15}']);",
+			"}"
+		],
+		"description": "Snippet for product creation test"
+	},
+	"Test Auth Validation Failure": {
+		"prefix": "test-auth-fail",
+		"body": [
+			"#[Test]",
+			"public function it_fails_validation_if_${1:email}_is_missing()",
+			"{",
+			"    \\$response = \\$this->postJson('${2:/api/users}', [",
+			"        'name' => '${3:Admin}',",
+			"        'password' => 'password123',",
+			"        'password_confirmation' => 'password123',",
+			"    ]);",
+			"",
+			"    \\$response->assertStatus(422);",
+			"",
+			"    \\$response->assertJsonFragment([",
+			"        'success' => false,",
+			"    ])->assertJsonStructure(['message']);",
+			"}"
+		],
+		"description": "Snippet for validation failure test"
+	}
+}
